@@ -1,1 +1,25 @@
+name: Weekly landlord briefing draft
 
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build this week's draft
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional
+        run: python briefing.py --days 7
+      - name: Save the draft for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: briefing-draft
+          path: out/
+          retention-days: 30
