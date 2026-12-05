@@ -47,5 +47,89 @@
   "public_timestamp": "2026-12-04T17:58:32Z",
   "content_store_document_type": "news_story",
   "description": ""
+ },
+ {
+  "title": "English Private Landlord Survey 2026: main report",
+  "link": "/government/statistics/english-private-landlord-survey-2026-main-report",
+  "public_timestamp": "2026-12-03T09:00:00Z",
+  "content_store_document_type": "",
+  "description": "Findings from the English Private Landlord Survey 2026."
+ },
+ {
+  "title": "English Private Landlord Survey",
+  "link": "/government/collections/english-private-landlord-survey",
+  "public_timestamp": "2026-12-03T09:00:00Z",
+  "content_store_document_type": "document_collection",
+  "description": "Information and documents relating to the English Private Landlord Survey."
+ },
+ {
+  "title": "Service performance, tenant experience and resilience remain key for social landlords, says RSH",
+  "link": "/government/news/service-performance-tenant-experience-and-resilience-remain-key-for-social-landlords-says-rsh",
+  "public_timestamp": "2026-12-03T09:00:00Z",
+  "content_store_document_type": "press_release",
+  "description": "RSH sets out the key themes from its casework over the past three months, alongside the latest position on regulatory gradings across the sector."
+ },
+ {
+  "title": "Energy Performance Certificates for the marketing, sale and let of dwellings",
+  "link": "/government/publications/energy-performance-certificates-for-the-construction-sale-and-let-of-dwellings",
+  "public_timestamp": "2026-12-02T09:00:00Z",
+  "content_store_document_type": "guidance",
+  "description": "Guidance on how to apply the requirements of the Energy Performance of Buildings Regulations to domestic dwellings."
+ },
+ {
+  "title": "Social tenants get stronger protections from unsafe homes",
+  "link": "/government/news/social-tenants-get-stronger-protections-from-unsafe-homes",
+  "public_timestamp": "2026-11-30T09:00:00Z",
+  "content_store_document_type": "press_release",
+  "description": "Social landlords must investigate dangers like fires and unsafe structures within 10 working days, and make the home safe within five working days after that."
+ },
+ {
+  "title": "Electrical safety standards in the private and social rented sectors: guidance",
+  "link": "/government/publications/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance",
+  "public_timestamp": "2026-11-30T09:00:00Z",
+  "content_store_document_type": "guidance",
+  "description": "Guidance setting out how electrical safety standards regulations for the private and social rented sectors affect landlords, tenants and local authorities."
+ },
+ {
+  "title": "Pre-Action Protocol for Housing Conditions Claims: guidance for tenants",
+  "link": "/government/publications/pre-action-protocol-for-housing-conditions-claims-guidance-for-tenants",
+  "public_timestamp": "2026-11-30T09:00:00Z",
+  "content_store_document_type": "guidance",
+  "description": "Government guidance on the Pre-Action Protocol, which helps tenants and landlords resolve housing disrepair disputes without going to court."
+ },
+ {
+  "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+  "link": "/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords",
+  "public_timestamp": "2026-11-30T09:00:00Z",
+  "content_store_document_type": "guidance",
+  "description": "Guidance to help social landlords understand and navigate their responsibilities in relation to Awaab’s Law."
+ },
+ {
+  "title": "Awaab's Law Phase 2: Hazards guidance for social landlords",
+  "link": "/government/publications/awaabs-law-phase-2-hazards-guidance-for-social-landlords",
+  "public_timestamp": "2026-11-30T09:00:00Z",
+  "content_store_document_type": "guidance",
+  "description": "Guidance to help social landlords understand the thresholds for each hazard in relation to Awaab’s Law."
+ },
+ {
+  "title": "Awaab’s Law in the social rented sector",
+  "link": "/government/collections/awaabs-law-in-the-social-rented-sector",
+  "public_timestamp": "2026-11-30T09:00:00Z",
+  "content_store_document_type": "document_collection",
+  "description": "Documents relating to Awaab's Law in the social rented sector."
+ },
+ {
+  "title": "Awaab’s Law: Guidance for tenants in social housing",
+  "link": "/government/publications/awaabs-law-guidance-for-tenants-in-social-housing",
+  "public_timestamp": "2026-11-30T09:00:00Z",
+  "content_store_document_type": "guidance",
+  "description": "Guidance to help tenants in social housing understand their rights and the responsibilities of their landlord under Awaab’s Law."
+ },
+ {
+  "title": "Metrics to assess overheating risk in UK houses using home energy survey data",
+  "link": "/government/publications/metrics-to-assess-overheating-risk-in-uk-houses-using-home-energy-survey-data",
+  "public_timestamp": "2026-11-30T09:00:00Z",
+  "content_store_document_type": "",
+  "description": "This research examines whether overheating risk in UK homes can be estimated from Energy Performance Certificate (EPC) data, and the data gaps that limit accuracy."
  }
 ]

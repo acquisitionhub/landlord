@@ -52,27 +52,49 @@ QUERIES = [
     "letting agents",
 ]
 
-# An item is kept only if its title or description mentions one of these...
-INCLUDE = re.compile(
+# An item is kept if its TITLE is about private renting, or its description
+# explicitly mentions landlords, tenants or letting. (Matching descriptions on
+# broad words like "EPC" pulled in research papers.)
+TITLE_TERMS = re.compile(
     r"landlord|tenan|renter|rented|rental|letting|HMO|multiple occupation|"
     r"deposit|eviction|possession|awaab|EPC|energy performance|electrical safety|"
-    r"gas safety|smoke alarm|carbon monoxide|housing health",
+    r"gas safety|smoke alarm|carbon monoxide|housing health|housing conditions",
     re.I,
 )
-# ...and dropped if it is mainly about something else.
+DESC_TERMS = re.compile(r"landlord|tenan|letting|rented sector", re.I)
+# Dropped: mainly about something else.
 EXCLUDE = re.compile(
-    r"social housing regulat|registered provider|regulatory grade|holiday home|"
+    r"regulator of social housing|\bRSH\b|registered provider|regulatory grad|holiday home|"
     r"universal credit|tribunal decision|UKUT|VAT notice",
     re.I,
 )
+# Social-housing-only items are dropped; items covering both sectors are kept.
+SOCIAL = re.compile(r"social (landlord|tenant|housing|rented)", re.I)
+PRIVATE = re.compile(r"private", re.I)
+# Document types that are never sent (collections repeat their own documents).
+SKIP_TYPES = {"document_collection", "research", "independent_report", "transparency"}
 # Items worth an SMS: rules with a date, deadline or penalty.
-URGENT = re.compile(r"deadline|must|from \d|comes into force|in force|penalt|fine|consultation closes", re.I)
+URGENT = re.compile(r"deadline|comes into force|in force from|from \d+ \w+ 20\d\d|penalt|fines? of|consultation closes", re.I)
+
+
+def is_relevant(r):
+    title, desc = r.get("title", ""), r.get("description", "") or ""
+    text = f"{title} {desc}"
+    if r.get("content_store_document_type") in SKIP_TYPES:
+        return False
+    if EXCLUDE.search(text):
+        return False
+    if SOCIAL.search(text) and not PRIVATE.search(text):
+        return False
+    return bool(TITLE_TERMS.search(title) or DESC_TERMS.search(desc))
+
 
 DOC_TYPES = {
     "news_story": "News", "press_release": "Announcement", "guidance": "Guidance",
     "detailed_guide": "Guidance", "open_consultation": "Consultation (open)",
     "closed_consultation": "Consultation (closed)", "consultation_outcome": "Consultation outcome",
-    "statutory_guidance": "Statutory guidance", "document_collection": "Collection",
+    "statutory_guidance": "Statutory guidance", "official_statistics": "Statistics",
+    "national_statistics": "Statistics",
 }
 
 
@@ -150,10 +172,9 @@ def main():
     items, links = [], set()
     for r in raw:
         link = r.get("link", "")
-        text = f"{r.get('title', '')} {r.get('description', '')}"
         if not link or link in links or link in seen:
             continue
-        if not INCLUDE.search(text) or EXCLUDE.search(text):
+        if not is_relevant(r):
             continue
         links.add(link)
         items.append({
@@ -168,7 +189,7 @@ def main():
 
     for it in items:
         it["summary"] = summarise_with_claude(it) or it["description"] or ""
-        it["urgent"] = bool(URGENT.search(f"{it['title']} {it['summary']}")) or it["type"].startswith("Consultation (open)")
+        it["urgent"] = bool(URGENT.search(f"{it['title']} {it['summary']}")) or it["type"] == "Consultation (open)"
 
     OUT.mkdir(exist_ok=True)
     stamp = today.isoformat()
