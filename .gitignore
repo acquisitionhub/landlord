@@ -1,0 +1,13 @@
+# Generated drafts and run history
+out/
+state.json
+# Secrets
+.env
+*.key
+# Data files that may hold personal data or are too large
+*.csv
+*.zip
+*.xlsx
+CCOD*
+# Python
+__pycache__/
